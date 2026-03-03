@@ -1,0 +1,79 @@
+QA_Agent — Sample Knowledge Base Document
+
+==============================================
+WHAT IS RETRIEVAL-AUGMENTED GENERATION (RAG)?
+==============================================
+
+Retrieval-Augmented Generation (RAG) is an AI architecture that enhances
+large language models (LLMs) by connecting them to external knowledge sources.
+
+Instead of relying solely on what the model learned during training, RAG:
+  1. Retrieves relevant information from a knowledge base (documents, databases)
+  2. Augments the LLM's prompt with that retrieved context
+  3. Generates a grounded, factual answer based on the retrieved information
+
+This approach solves several common LLM problems:
+  - Hallucination (making up facts)
+  - Knowledge cutoff (outdated training data)
+  - Lack of domain-specific knowledge
+
+==========================
+HOW DOES pgvector WORK?
+==========================
+
+pgvector is a PostgreSQL extension that adds vector similarity search capabilities.
+
+Key concepts:
+  - Each document chunk is converted to a high-dimensional vector (embedding)
+  - Similar text produces similar vectors (close in vector space)
+  - pgvector's <=> operator computes cosine distance between vectors
+  - IVFFlat index enables Approximate Nearest Neighbour (ANN) search
+
+The IVFFlat index clusters vectors into "lists" (groups of similar vectors).
+During search, only nearby clusters are checked — this is much faster than
+checking every vector in the table (exact but slow nearest-neighbour).
+
+===============================
+WHAT IS SENTENCE-TRANSFORMERS?
+===============================
+
+Sentence-Transformers is a Python library from HuggingFace that creates dense
+vector representations (embeddings) of text.
+
+The model used in QA_Agent:
+  - Name: all-MiniLM-L6-v2
+  - Output: 384-dimensional vectors
+  - Downloaded once (~90 MB) and cached locally
+  - Runs entirely on CPU (no GPU required)
+  - No API key needed — completely free and private
+
+================================
+WHAT IS LANGGRAPH?
+================================
+
+LangGraph is a framework from LangChain for building stateful, multi-agent
+AI workflows as directed graphs.
+
+In QA_Agent, the graph has this structure:
+  START → ROUTER → (RAG Agent or SQL Agent) → END
+
+Each node in the graph is a function that reads from and writes to a shared
+state dictionary. Conditional edges route the query to the right agent based
+on the router's classification.
+
+==========================
+WHAT IS GEMINI API USED FOR?
+==========================
+
+In QA_Agent, Gemini is the ONLY external API call. It is responsible for:
+  1. Query routing  — classify the question as "rag" or "data"
+  2. SQL generation — convert natural language to a SELECT query
+  3. Answer synthesis — turn retrieved context/data into a clear answer
+
+Everything else runs locally:
+  - Embeddings: HuggingFace (local)
+  - Vector search: PostgreSQL + pgvector (local)
+  - SQL execution: psycopg2 → PostgreSQL (local)
+  - Text chunking: Python string operations (local)
+
+This design minimises API costs and maximises privacy.

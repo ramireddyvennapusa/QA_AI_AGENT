@@ -1,0 +1,39 @@
+# ── Credentials (NEVER commit these) ─────────────────────────
+.env
+
+# ── Virtual environment ───────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Python cache ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+
+# ── Build / distribution ──────────────────────────────────────
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── Testing ───────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── IDE ───────────────────────────────────────────────────────
+.idea/
+*.swp
+*.swo
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── HuggingFace model cache (large, auto-downloaded) ─────────
+.cache/
