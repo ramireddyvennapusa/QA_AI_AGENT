@@ -1,0 +1,17 @@
+product,category,region,units_sold,unit_price,total_revenue,sale_date
+Laptop Pro,Electronics,North,120,999.99,119998.80,2024-01-15
+Wireless Mouse,Electronics,South,450,29.99,13495.50,2024-01-15
+Office Chair,Furniture,East,85,249.99,21249.15,2024-01-16
+Standing Desk,Furniture,West,40,599.99,23999.60,2024-01-16
+USB-C Hub,Electronics,North,300,49.99,14997.00,2024-01-17
+Notebook Set,Stationery,South,1200,12.99,15588.00,2024-01-17
+Webcam HD,Electronics,East,175,89.99,15748.25,2024-01-18
+Ergonomic Keyboard,Electronics,West,220,129.99,28597.80,2024-01-18
+File Cabinet,Furniture,North,30,399.99,11999.70,2024-01-19
+Stapler Pack,Stationery,South,500,8.99,4495.00,2024-01-19
+Monitor 27",Electronics,East,95,379.99,36099.05,2024-01-20
+Bookshelf,Furniture,West,55,189.99,10449.45,2024-01-20
+Laptop Pro,Electronics,South,90,999.99,89999.10,2024-01-21
+Wireless Mouse,Electronics,North,380,29.99,11396.20,2024-01-21
+USB-C Hub,Electronics,West,260,49.99,12997.40,2024-01-22
+Notebook Set,Stationery,East,900,12.99,11691.00,2024-01-22
