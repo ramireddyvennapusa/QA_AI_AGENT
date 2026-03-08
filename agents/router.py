@@ -34,6 +34,17 @@ logger = get_logger(__name__)
 # Valid route labels
 ROUTE_RAG  = "rag"
 ROUTE_DATA = "data"
+ROUTE_CHITCHAT = "chitchat"
+
+# ── Chit-chat keyword patterns (regex, case-insensitive) ────────────────────
+_CHITCHAT_PATTERNS = [
+    r"^(hi|hello|hey|greetings|good morning|good afternoon|good evening|yo)\b",
+    r"^how are you\b",
+    r"^(thanks|thank you)\b",
+    r"^what can you do\b",
+]
+
+_compiled_chitchat_patterns = [re.compile(p, re.IGNORECASE) for p in _CHITCHAT_PATTERNS]
 
 # ── Data keyword patterns (regex, case-insensitive) ───────────────────────────
 # Each pattern targets a common way users ask about tabular / structured data.
@@ -259,6 +270,12 @@ def route_query(query: str) -> str:
     if not available_tables:
         logger.info("[Router] No data tables found — routing to RAG (local decision).")
         return ROUTE_RAG
+
+    # Step 1.5: Local Chit-Chat classification
+    for pattern in _compiled_chitchat_patterns:
+        if pattern.search(query):
+            logger.info(f"[Router] CHITCHAT route — greeting detected.")
+            return ROUTE_CHITCHAT
 
     # Step 2: Local keyword classification (no API call)
     if _is_data_query(query):

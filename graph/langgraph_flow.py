@@ -22,7 +22,7 @@ from typing import TypedDict, Literal
 
 from langgraph.graph import StateGraph, START, END
 
-from agents.router import route_query, ROUTE_RAG, ROUTE_DATA
+from agents.router import route_query, ROUTE_RAG, ROUTE_DATA, ROUTE_CHITCHAT
 from agents.rag_agent import run_rag_agent
 from agents.sql_agent import run_sql_agent
 from utils.logger import get_logger
@@ -76,9 +76,18 @@ def data_node(state: AgentState) -> AgentState:
     return {**state, "answer": answer}
 
 
+def chitchat_node(state: AgentState) -> AgentState:
+    """
+    Node 2c: Chit-Chat pipeline for simple greetings.
+    """
+    logger.info("[Graph] chitchat_node: immediate response...")
+    answer = "Hello! I am your QA AI Agent. Ask me a question about your documents or data!"
+    return {**state, "answer": answer}
+
+
 # ── Conditional edge: Router → (RAG or DATA) ─────────────────────────────────
 
-def route_decision(state: AgentState) -> Literal["rag_node", "data_node"]:
+def route_decision(state: AgentState) -> Literal["rag_node", "data_node", "chitchat_node"]:
     """
     Conditional edge function: determines which node to visit after routing.
 
@@ -88,6 +97,9 @@ def route_decision(state: AgentState) -> Literal["rag_node", "data_node"]:
     if route == ROUTE_DATA:
         logger.info("[Graph] Branching → data_node")
         return "data_node"
+    elif route == ROUTE_CHITCHAT:
+        logger.info("[Graph] Branching → chitchat_node")
+        return "chitchat_node"
     else:
         logger.info("[Graph] Branching → rag_node")
         return "rag_node"
@@ -111,6 +123,7 @@ def build_graph() -> StateGraph:
     graph.add_node("router_node", router_node)
     graph.add_node("rag_node",    rag_node)
     graph.add_node("data_node",   data_node)
+    graph.add_node("chitchat_node", chitchat_node)
 
     # Entry point
     graph.add_edge(START, "router_node")
@@ -122,12 +135,14 @@ def build_graph() -> StateGraph:
         {
             "rag_node":  "rag_node",
             "data_node": "data_node",
+            "chitchat_node": "chitchat_node",
         },
     )
 
     # Both agent nodes go directly to END
     graph.add_edge("rag_node",  END)
     graph.add_edge("data_node", END)
+    graph.add_edge("chitchat_node", END)
 
     logger.info("[Graph] LangGraph workflow compiled.")
     return graph.compile()

@@ -12,6 +12,13 @@ langgraph>=0.2.0
 # ── Gemini API (answer generation + routing) ─────────────────
 google-generativeai>=0.8.0
 
+# ── XAI (Grok API) ──────────────────────────────────────────
+openai>=1.0.0
+
+# ── Ollama (local LLM backend, alternative to Gemini) ────────
+# Install Ollama itself from https://ollama.com, then: ollama pull llama3.2
+ollama>=0.4.0
+
 # ── Local Embeddings (HuggingFace sentence-transformers) ─────
 sentence-transformers>=3.0.0
 

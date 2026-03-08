@@ -25,7 +25,7 @@ if sys.stdout.encoding != 'utf-8':
 import os
 import argparse
 
-from config.settings import validate_config
+from config.settings import validate_config, LLM_PROVIDER, GEMINI_MODEL, OLLAMA_MODEL
 from graph.langgraph_flow import run_pipeline
 from utils.logger import get_logger
 from utils.cache import clear_cache, cache_stats
@@ -34,16 +34,24 @@ from db.file_store import list_files
 logger = get_logger(__name__)
 
 # ── Visual constants ──────────────────────────────────────────────────────────
-BANNER = """
+
+def _build_banner() -> str:
+    if LLM_PROVIDER == "gemini":
+        llm_label = f"Gemini API ({GEMINI_MODEL})"
+    else:
+        llm_label = f"Ollama ({OLLAMA_MODEL})"
+    return f"""
 +--------------------------------------------------------------+
 |              QA_Agent -- Hybrid RAG System                   |
 |  Documents (TXT/PDF/DOCX/MD) + Data (CSV/Excel)              |
-|  Embeddings: HuggingFace  |  Reasoning: Gemini API           |
+|  Embeddings: HuggingFace  |  Reasoning: {llm_label:<20}|
 +--------------------------------------------------------------+
 
 Type your question and press Enter.
 Commands: 'help'  'top <n>'  'clear'  'exit'
 """
+
+BANNER = _build_banner()
 
 HELP_TEXT = """
 +-------------------------------------------------------------+

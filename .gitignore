@@ -37,3 +37,7 @@ desktop.ini
 
 # ── HuggingFace model cache (large, auto-downloaded) ─────────
 .cache/
+
+# ── Local Output Data ─────────────────────────────────────────
+*.txt
+!requirements.txt

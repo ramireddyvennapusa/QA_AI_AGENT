@@ -142,3 +142,23 @@ def get_table_schema(table_name: str) -> List[Dict[str, str]]:
         raise
     finally:
         conn.close()
+
+def get_table_sample(table_name: str, limit: int = 3) -> List[Dict[str, Any]]:
+    """
+    Return a few sample rows from the table to give the LLM context about data formats.
+    """
+    if not re.match(r"^[a-zA-Z0-9_]+$", table_name):
+        return []
+
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(f"SELECT * FROM {table_name} LIMIT {limit};")
+            columns = [desc[0] for desc in cur.description]
+            rows = cur.fetchall()
+            return [dict(zip(columns, row)) for row in rows]
+    except psycopg2.Error as e:
+        logger.error(f"Failed to get sample for '{table_name}': {e}")
+        return []
+    finally:
+        conn.close()
